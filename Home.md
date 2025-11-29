@@ -20,9 +20,9 @@ L'application sera développée en utilisant les technologies suivantes :
 * Infrastructure: Docker Compose et nginx en reverse-proxy
 
 # Navigation rapide
-- [Getting Started](url)
-- [Backend Guide](url)
-- [Frontend Guide](url)
+- [Getting Started](https://github.com/DamienLubet/conduite-projet/wiki/Getting-Started)
+- [Backend Guide](https://github.com/DamienLubet/conduite-projet/wiki/Backend-Guide)
+- [Frontend Guide](https://github.com/DamienLubet/conduite-projet/wiki/Frontend-Guide)
 
 # Lien utiles
 - [Repo GitHub de Développement](https://github.com/DamienLubet/conduite-projet-dev/)
