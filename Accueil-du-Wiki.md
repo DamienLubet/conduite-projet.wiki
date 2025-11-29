@@ -19,12 +19,12 @@ L'application sera développée en utilisant les technologies suivantes :
 * Tests : Jest
 * Infrastructure: Docker Compose et nginx en reverse-proxy
 
-# Navigation rapide:
+# Navigation rapide
 - [Getting Started](url)
 - [Backend Guide](url)
 - [Frontend Guide](url)
 
-# Lien utiles:
+# Lien utiles
 - [Repo GitHub de Développement](https://github.com/DamienLubet/conduite-projet-dev/)
 - [Repo GitHub de release](https://github.com/DamienLubet/conduite-projet/)
 - [Suivi des tâches](https://github.com/users/DamienLubet/projects/2)
