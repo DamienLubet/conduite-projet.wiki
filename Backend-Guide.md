@@ -36,7 +36,7 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 |-----------|-----------|-----------|-----------|-----------|
 | `username` | String | Oui | Oui | Nom d'utilisateur unique |
 | `email` | String | Oui | Oui | Format vérifié par Regex, stocké en minuscules et sans espaces |
-| `password` | String | Oui | Non | Mot de passe hash stocké (bcrypt) |
+| `password` | String | Oui | - | Mot de passe hash stocké (bcrypt) |
 | `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
 
 
@@ -45,9 +45,9 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 | Champ | Type | Requis | Référence| Description |
 |-----------|-----------|-----------|-----------|-----------|
 | `name` | String | Oui | - | Nom du projet|
-| `description` | String | Non | - | Description du projet |
+| `description` | String | - | - | Description du projet |
 | `owner` | ObjectId | Oui | `User` | Créateur du projet |
-| `members` | Array | Non | - | Liste des membres du projet |
+| `members` | Array | - | - | Liste des membres du projet |
 | `members.userID` | ObjectId | - | `User` | ID du membre |
 | `members.role` | String | - | - | Enum: `Scrum Master`, `Developer`, `Viewer`. (Défaut: `Developer`). |
 | `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
@@ -58,7 +58,7 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 |-----------|-----------|-----------|-----------|-----------|
 | `number` | Number | Oui | - | Numéro de l'US |
 | `title` | String | Oui | - | Titre de l'US |
-| `description` | String | Non | - | Description de l'US |
+| `description` | String | - | - | Description de l'US |
 | `priority` | String | - | - | Enum: `Low`, `Medium`, `High`. (Défaut: `Medium`. |
 | `storyPoints` | Number | - | - | Story Point de l'US. (Défaut: 0) |
 | `project` | ObjectId | - | `Project` | ID du projet lié à l'US |
