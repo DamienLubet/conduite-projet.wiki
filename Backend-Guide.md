@@ -28,6 +28,28 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 - `requireRole(role)` : Vérifie si l'utilisateur a les droits nécessaires dans le projet ("Scrum Master, "Developer", Viewer).
 - `resolveProjectId` : Middleware utilitaire pour récupérer le projet associé au document (Tâche, User Story...) passé en paramètre de la route via son id.
 
+# Schéma MongoDB
+
+## USER
+
+| Champ | Type | Requis | Unique | Description |
+| :--- | :---: | :---: | :---: | :--- |
+| `username` | String | ✅ | ✅ | Nom d'utilisateur unique |
+| `email` | String | ✅ | ✅ | Doit être un format valide |
+| `password` | String | ✅ | ❌ | Haché avec bcrypt |
+
+## PROJECT
+
+## USERSTORY
+
+## TÂCHE
+
+## SPRINT
+
+## VERSION
+
+
+
 # Routes
 
 La documentation des routes de l'API se trouve dans `./backend/client/rest.http`. De plus, avec l'extension Rest Client sur VSCode, vous avez la possiblité de tester directement les requêtes via le fichier.
