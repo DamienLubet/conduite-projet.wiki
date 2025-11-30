@@ -33,22 +33,74 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 ## USER
 
 | Champ | Type | Requis | Unique | Description |
-| :--- | :---: | :---: | :---: | :--- |
-| `username` | String | ✅ | ✅ | Nom d'utilisateur unique |
-| `email` | String | ✅ | ✅ | Doit être un format valide |
-| `password` | String | ✅ | ❌ | Haché avec bcrypt |
+|-----------|-----------|-----------|-----------|-----------|
+| `username` | String | Oui | Oui | Nom d'utilisateur unique |
+| `email` | String | Oui | Oui | Format vérifié par Regex, stocké en minuscules et sans espaces |
+| `password` | String | Oui | Non | Mot de passe hash stocké (bcrypt) |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
+
 
 ## PROJECT
 
+| Champ | Type | Requis | Référence| Description |
+|-----------|-----------|-----------|-----------|-----------|
+| `name` | String | Oui | - | Nom du projet|
+| `description` | String | Non | - | Description du projet |
+| `owner` | ObjectId | Oui | `User` | Créateur du projet |
+| `members` | Array | Non | - | Liste des membres du projet |
+| `members.userID` | ObjectId | - | `User` | ID du membre |
+| `members.role` | String | - | - | Enum: `Scrum Master`, `Developer`, `Viewer`. (Défaut: `Developer`). |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
+
 ## USERSTORY
 
-## TÂCHE
+| Champ | Type | Requis | Référence| Description |
+|-----------|-----------|-----------|-----------|-----------|
+| `number` | Number | Oui | - | Numéro de l'US |
+| `title` | String | Oui | - | Titre de l'US |
+| `description` | String | Non | - | Description de l'US |
+| `priority` | String | - | - | Enum: `Low`, `Medium`, `High`. (Défaut: `Medium`. |
+| `storyPoints` | Number | - | - | Story Point de l'US. (Défaut: 0) |
+| `project` | ObjectId | - | `Project` | ID du projet lié à l'US |
+| `sprint` | ObjectId | - | `Sprint` | ID du sprint auquel l'US est lié |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
+
+## TASK
+
+| Champ | Type | Requis | Référence| Description |
+|-----------|-----------|-----------|-----------|-----------|
+| `number` | Number | Oui | - | Numéro de la tâche |
+| `title` | String | Oui | - | Titre de la tâche |
+| `description` | String | - | - | Description de la tâche |
+| `status` | String | - | - | Enum: `To Do`, `In Progress`, `Done`. (Défaut: `To Do`. |
+| `assignee` | ObjectId | - | `User` | ID de l'utilisateur assigné à la tâche |
+| `userStory` | ObjectId | - | `UserStory` | ID de l'US lié à la tâche|
+| `project` | ObjectId | - | `Project` | ID du projet lié à la tâche |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
 
 ## SPRINT
 
+| Champ | Type | Requis | Référence| Description |
+|-----------|-----------|-----------|-----------|-----------|
+| `number` | Number | Oui | - | Numéro du sprint |
+| `name` | String | Oui | - | Titre du sprint |
+| `description` | String | - | - | Description du sprint |
+| `startDate` | Date | Oui | - | Début du sprint (Doit être < endDate) |
+| `endDate` | Date | Oui | - | Fin du sprint |
+| `status` | String | - | - | Enum: `planned`, `active`, `completed`. (Défaut: `planned`. |
+| `project` | ObjectId | Oui | `Project` | ID du projet lié à la tâche |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
+
 ## VERSION
 
-
+| Champ | Type | Requis | Référence| Description |
+|-----------|-----------|-----------|-----------|-----------|
+| `project` | ObjectId | Oui | `Project` | ID du projet lié à la version |
+| `tag` | String | Oui | - | Tag de la version, sans espace, unique par projet |
+| `description` | String | - | - | Description de la release |
+| `releaseDate` | Date | Oui | - | Date de la release |
+| `sprint` | ObjectId | - | `Sprint` | ID du sprint lié à la version |
+| `timestamps` | Date | - | - | `createdAt` et `updatedAt` générés automatiquement |
 
 # Routes
 
