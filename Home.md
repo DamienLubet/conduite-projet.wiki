@@ -1,4 +1,4 @@
-Bienvenue sur la documentation technique de l'application de Gestion de Projet. Ce wiki est destiné aux développeurs souhaitant contribuer au projet, comprendre son architecture ou déployer l'application.
+Bienvenue sur la documentation technique de l'application de Gestion de Projet. Ce wiki est destiné aux développeurs et à l'administrateur participant au projet, comprendre son architecture ou déployer l'application.
 
 # Présentation
 Ce projet est une application Web FullStack permettant la gestion agile de projet. Elle permet aux équipes de suivre leur avancement via :
