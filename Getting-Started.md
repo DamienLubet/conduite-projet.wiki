@@ -72,3 +72,46 @@ docker logs -f backend
 ```
 - `-f`: voir les logs en temps réel
 - utile en cas de problème pour retrouver le service en panne
+
+## Dépannage (Troubleshooting)
+
+Si vous rencontrez des problèmes lors du lancement de l'application, voici les solutions aux erreurs les plus courantes.
+
+### 1. Erreur : "Port already in use" ou "Bind for ... failed"
+**Symptôme :** Docker refuse de se lancer car le port 8080 (ou 27017) est déjà occupé.
+**Solution :**
+* Vérifiez que vous n'avez pas une autre instance de l'application qui tourne (ou un autre serveur Web/Mongo local).
+* Arrêtez les processus qui utilisent ce port.
+* Ou modifiez le port dans le fichier `.env` (variable `PORT`).
+
+### 2. Erreur : "MongoNetworkError" ou connexion refusée
+**Symptôme :** Le backend crash ou affiche une erreur de connexion à la base de données dans les logs.
+**Solution :**
+* Assurez-vous que la variable `MONGO_URI` dans votre `.env` est bien : `mongodb://mongo:27017` (et non `localhost`).
+* Parfois, le conteneur Mongo met plus de temps à démarrer que le backend. Attendez quelques secondes, Docker devrait redémarrer le backend automatiquement.
+
+### 3. Erreur : "502 Bad Gateway" (nginx)
+**Symptôme :** Vous accédez à `localhost:8080` mais voyez une page d'erreur Nginx.
+**Solution :**
+* Cela signifie que Nginx fonctionne, mais qu'il n'arrive pas à contacter le Frontend ou le Backend.
+* Vérifiez les logs du backend pour voir s'il a crashé :
+    ```bash
+    docker logs backend
+    ```
+
+### 4. Les modifications de code ne s'affichent pas
+**Solution :**
+* Si vous avez modifié le `package.json` ou ajouté une librairie, il faut reconstruire les images :
+    ```bash
+    docker compose up -d --build
+    ```
+
+### 5. Nettoyage complet (Option "nucléaire")
+Si rien ne fonctionne et que vous voulez repartir sur des bases saines (attention, cela supprimera les volumes et donc les données de la BDD locale) :
+
+```bash
+# Tout arrêter et supprimer les volumes
+docker compose down -v
+
+# Supprimer les images et le cache non utilisé
+docker system prune -a --volumes
