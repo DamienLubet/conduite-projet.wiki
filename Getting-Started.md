@@ -1,5 +1,5 @@
 # Prérequis
-- Docker (Linux) ou Docker Desktop (Windows)
+- Docker (Linux) ou Docker Desktop (Windows, Mac)
 - Git
 
 # Installation
@@ -47,26 +47,47 @@ JWT_EXPIRES_IN=1d
 
  
 
-# Lancer l'application
-Vous pouvez lancer l'ensemble de l'application (Backend + Frontend + MongoDB + NGINX) en une seule commande:
+# Lancement de l'application
+
+Vous avez deux options selon votre besoin :
+
+### Option A : Mode Production (Recommandé pour le déploiement)
+Lance l'application optimisée (Backend + Frontend buildé + NGINX).
+
 ```bash
 docker compose -f docker-compose-prod.yml up -d --build
 ```
-- `-d`: lance les conteneurs en arrière plan
-- `--build`: Force la reconstruction des images (utile si vous avez modifié un `package.json`)
-- `-f docker-compose-prod.yml`: pour lancer l'application en mode production sinon l'application est lancé en mode développement
 
-L'application sera accessible sur : http://localhost:8080
+### Option B : Mode Développement
+Lance l'application avec le rechargement automatique (hot-reload) pour les développeurs.
+
+```bash
+docker compose up -d --build
+```
+
+- `-d`: Lance les conteneurs en arrière-plan (mode détaché).
+- `--build`: Force la reconstruction des images (nécessaire après modification du package.json ou du .env).
+- `-f` ...: Spécifie le fichier de configuration (Prod ou Dev).
+
+**Accès à l'application** : http://localhost:{PORT}
+Le port étant celui indiqué dans le .env précédemment
 
 # Commande utile
 **Arrêter l'application**
+
+Pour le mode production:
 ```bash
 docker compose -f docker-compose-prod.yml down
 ```
 
-- `-f docker-compose-prod.yml`: pour fermer l'application en mode production
+Pour le mode développement:
+```bash
+docker compose down
+```
+
 
 **Voir les logs d'un service**
+Permet de diagnostiquer une panne (remplacez `backend` par `frontend`, `mongo` ou `reverseproxy`).
 ```bash
 docker logs -f backend
 ```
