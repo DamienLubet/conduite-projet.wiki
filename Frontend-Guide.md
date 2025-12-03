@@ -1,4 +1,9 @@
-Guide
+# Stack Technique
+
+- **Runtime**: Node.js
+- **Framework**: Vite+React
+- **Authentification**: JWT
+- **Tests**: Test manuel
 
 # Architecture & Structure
 
