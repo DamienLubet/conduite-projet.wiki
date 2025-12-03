@@ -42,5 +42,5 @@ npm test
 
 Vous pouvez voir le coverage des tests via la commande suivante depuis le répertoire frontend:
 ```bash
-npm coverage
+npm run coverage
 ```
