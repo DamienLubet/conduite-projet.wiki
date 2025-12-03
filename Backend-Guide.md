@@ -104,7 +104,7 @@ L'authentification est gérée via `JWT` (JSON Web Tokens) stockés par le Front
 
 # Routes
 
-La documentation des routes de l'API se trouve dans `./backend/client/rest.http`. De plus, avec l'extension Rest Client sur VSCode, vous avez la possiblité de tester directement les requêtes via le fichier.
+La documentation des routes de l'API se trouve dans `./backend/client/rest.http`. De plus, avec l'extension Rest Client sur VSCode, vous avez la possibilité de tester directement les requêtes via le fichier.
 
 # Tests
 
